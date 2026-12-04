@@ -367,6 +367,199 @@ html, body {
   color: #14110a;
 }
 
+/* ==========================================================================
+   Card de cupom feito em código (para parceiros sem arte pronta).
+   Mesmo tamanho dos banners (1376x768). Cores por parceiro em .theme-<slug>.
+   ========================================================================== */
+.coupon-card {
+  --cc-bg: #111111;
+  --cc-bg-2: #262626;
+  --cc-text: #ffffff;
+  --cc-muted: rgba(255, 255, 255, 0.7);
+  --cc-accent: #4cd98c;
+  --cc-ticket-bg: #f5f2ea;
+  --cc-ticket-text: #111111;
+  --cc-line: rgba(255, 255, 255, 0.18);
+
+  position: relative;
+  width: 51%;
+  max-width: 100%;
+  aspect-ratio: 1376 / 768;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "brand brand"
+    "tagline tagline"
+    "offer ticket"
+    "cta cta";
+  column-gap: 6%;
+  row-gap: 2.4cqw;
+  padding: 7.5% 9% 6%;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--cc-bg-2) 0%, transparent 60%),
+    linear-gradient(135deg, var(--cc-bg) 0%, var(--cc-bg-2) 100%);
+  box-shadow: 0px 4px 10px 0px rgba(255, 255, 255, 0.5);
+  color: var(--cc-text);
+  font-family: 'Montserrat', sans-serif;
+  text-align: left;
+  container-type: inline-size;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coupon-card::before {
+  /* moldura fina interna */
+  content: '';
+  position: absolute;
+  inset: 3.2%;
+  border: 1px solid var(--cc-line);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.instabio-card a:hover .coupon-card {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 16px 0px rgba(255, 255, 255, 0.65);
+}
+
+.coupon-card__brand {
+  grid-area: brand;
+  justify-self: center;
+  width: 72%;
+  text-align: center;
+  font-weight: 900;
+  font-size: 6.2cqw;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* A logo ocupa o lugar do nome em texto */
+.instabio-card a .coupon-card__logo,
+.instabio-card a:hover .coupon-card__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.coupon-card__tagline {
+  grid-area: tagline;
+  align-self: start;
+  font-weight: 500;
+  justify-self: center;
+  font-size: 2.3cqw;
+  line-height: 1.5;
+  letter-spacing: 0.32em;
+  padding-top: 1.6cqw;
+  border-top: 0.25cqw solid var(--cc-line);
+  width: 72%;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--cc-muted);
+}
+
+.coupon-card__offer {
+  grid-area: offer;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.15em;
+  line-height: 0.85;
+  font-weight: 900;
+  color: var(--cc-accent);
+}
+
+.coupon-card__discount {
+  font-size: 17cqw;
+  letter-spacing: -0.03em;
+}
+
+.coupon-card__discount-label {
+  font-size: 5.6cqw;
+  padding-top: 0.3em;
+}
+
+.coupon-card__ticket {
+  grid-area: ticket;
+  align-self: center;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.6cqw 5cqw;
+  background: var(--cc-ticket-bg);
+  color: var(--cc-ticket-text);
+  border-radius: 1cqw;
+  border: 0.35cqw dashed rgba(0, 0, 0, 0.35);
+  outline: 0.6cqw solid var(--cc-ticket-bg);
+}
+
+.coupon-card__ticket-label {
+  font-weight: 500;
+  font-size: 1.9cqw;
+  letter-spacing: 0.16em;
+}
+
+.coupon-card__code {
+  font-weight: 900;
+  font-size: 7cqw;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+}
+
+.coupon-card__cta {
+  grid-area: cta;
+  align-self: end;
+  justify-self: center;
+  padding: 1.8cqw 5.5cqw;
+  border-radius: 999px;
+  background: var(--cc-text);
+  color: var(--cc-bg);
+  font-weight: 900;
+  font-size: 2.8cqw;
+  letter-spacing: 0.14em;
+}
+
+/* Tema Acostamento: preto e off-white, com destaque claro */
+.coupon-card.theme-acostamento {
+  --cc-bg: #0b0b0b;
+  --cc-bg-2: #2a2724;
+  --cc-text: #f5f2ea;
+  --cc-muted: rgba(245, 242, 234, 0.72);
+  --cc-accent: #f5f2ea;
+  --cc-ticket-bg: #f5f2ea;
+  --cc-ticket-text: #0b0b0b;
+}
+
+.coupon-copy-bar.acostamento-theme {
+  background: linear-gradient(90deg, #0b0b0b 0%, #2a2724 50%, #0b0b0b 100%);
+  border: 1px solid rgba(245, 242, 234, 0.55);
+  box-shadow: 0 4px 14px rgba(245, 242, 234, 0.22);
+}
+
+.coupon-copy-bar.acostamento-theme:hover {
+  box-shadow: 0 6px 18px rgba(245, 242, 234, 0.38);
+}
+
+.coupon-copy-bar.acostamento-theme .coupon-code-pill {
+  background: #f5f2ea;
+  color: #0b0b0b;
+}
+
+@media (max-width: 767px) {
+  .coupon-card {
+    width: 100%;
+    border-radius: 9px;
+  }
+}
+
 /* Rodapé de Conformidade do Google Ads */
 .ads-compliance-footer {
   position: relative;

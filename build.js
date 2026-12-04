@@ -34,15 +34,12 @@ if (fs.existsSync(DIST_DIR)) {
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
-// Processa os arquivos HTML injetando GTM_ID da variável de ambiente da Vercel
-const htmlFiles = ['index.html', 'neres.html', 'crown.html'];
-htmlFiles.forEach((file) => {
-  const filePath = path.join(__dirname, file);
-  if (fs.existsSync(filePath)) {
-    let content = fs.readFileSync(filePath, 'utf-8');
-    content = content.replace(/__GTM_ID__/g, GTM_ID);
-    fs.writeFileSync(path.join(DIST_DIR, file), content, 'utf-8');
-  }
+// Gera uma página por parceiro (template.html + partners.js) com o GTM_ID da Vercel
+const { render, partners, fileNameFor } = require('./render');
+partners.forEach((partner) => {
+  const file = fileNameFor(partner);
+  fs.writeFileSync(path.join(DIST_DIR, file), render(partner, GTM_ID), 'utf-8');
+  console.log(`   📄 ${file}`);
 });
 
 // Copia style.css e assets/

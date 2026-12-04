@@ -37,8 +37,25 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
+const { render, partners, findPartnerBySlug } = require('./render');
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
+
+  // Páginas de cupom: geradas na hora a partir de template.html + partners.js
+  const slug = urlPath.replace(/^\/+|\/+$/g, '').replace(/^index(\.html)?$/, '').replace(/\.html$/, '');
+  const partner = findPartnerBySlug(slug);
+  if (partner) {
+    try {
+      res.writeHead(200, { 'Content-Type': MIME_TYPES['.html'] });
+      res.end(render(partner, GTM_ID), 'utf-8');
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Erro ao montar a página: ' + err.message);
+    }
+    return;
+  }
+
   let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
 
   // Suporte a rotas limpas igual à Vercel (/neres -> neres.html, /crown -> crown.html)
@@ -99,9 +116,9 @@ function startServer(port) {
     console.log(`\n🚀 Servidor local rodando em todos os IPs (0.0.0.0:${port})!`);
     ips.forEach((ip) => {
       console.log(`\n🌐 Pelo IP ${ip}:`);
-      console.log(`   👉 Growth (Principal): http://${ip}:${port}/`);
-      console.log(`   👉 Neres Brasil:       http://${ip}:${port}/neres`);
-      console.log(`   👉 Crown Training:     http://${ip}:${port}/crown`);
+      partners.forEach((p) => {
+        console.log(`   👉 ${p.brandName.padEnd(16)} http://${ip}:${port}/${p.slug}`);
+      });
     });
     console.log('');
   });

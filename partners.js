@@ -113,14 +113,12 @@ module.exports.partners = [
     offerDescription: 'Cupom oficial MECABO para 10% de desconto em moda masculina e feminina na Acostamento.',
     badgeHtml: 'Cupom <strong>MECABO</strong> ativo hoje: 10% OFF na Acostamento',
     srText: 'Cupom de Desconto Acostamento: MECABO - 10% OFF em moda masculina e feminina. Clique e aproveite no site oficial da Acostamento.',
-    card: {
-      brand: 'ACOSTAMENTO',
-      // Logo (opcional). Sem logo, o card mostra o nome acima em texto.
-      logo: 'assets/img/acostamento-logo.svg',
-      tagline: 'Moda masculina e feminina',
-      discount: '10%',
-      discountLabel: 'OFF',
-      cta: 'CLIQUE PARA COPIAR',
+    image: {
+      src: 'assets/img/acostamento-mecabo.webp',
+      og: 'assets/img/acostamento-mecabo.png',
+      width: 1376,
+      height: 774,
+      alt: 'Acostamento - Cupom de Desconto MECABO - 10% de desconto em roupas de alto padrão',
     },
     theme: 'acostamento-theme',
     copyLabel: 'DA ACOSTAMENTO',

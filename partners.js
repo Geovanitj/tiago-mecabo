@@ -31,6 +31,11 @@ module.exports.partners = [
     offerDescription: 'Cupom oficial do treinador Tiago Mecabô para desconto em suplementos e Whey Protein na Growth Supplements.',
     badgeHtml: 'Cupom verificado e ativo hoje na Growth',
     srText: 'Cupom de Desconto Growth Supplements - Transforme seus treinos e acelere os seus resultados. Clique para ver o cupom.',
+    // Revelação na arte (px na imagem 1376x774): caixa do código e botão da arte
+    reveal: {
+      code: { x: 836, y: 392, w: 444, h: 68, bg: '#f4f1ee', color: '#b3001b', radius: 12 },
+      button: { x: 822, y: 482, w: 471, h: 80, bg: '#1f7a4c', color: '#ffffff', radius: 16 },
+    },
     image: {
       src: 'assets/img/growth-cupom.webp',
       og: 'assets/img/growth-cupom.png',
@@ -59,6 +64,10 @@ module.exports.partners = [
     offerDescription: 'Cupom oficial do treinador Tiago Mecabô para até 15% de desconto e Frete Grátis para todo o Brasil na Neres Brasil.',
     badgeHtml: 'Cupom ativo hoje: Até 15% OFF + Frete Grátis na Neres Brasil',
     srText: 'Cupom de Desconto Neres Brasil - Até 15% OFF e Frete Grátis para todo o Brasil. Clique para ver o cupom.',
+    reveal: {
+      code: { x: 950, y: 416, w: 350, h: 52, bg: '#f6f1e3', color: '#0e3b2a', radius: 8 },
+      button: { x: 803, y: 565, w: 507, h: 103, bg: '#146342', color: '#ffffff', radius: 18 },
+    },
     image: {
       src: 'assets/img/neres-cupom.webp',
       og: 'assets/img/neres-cupom.png',
@@ -87,6 +96,10 @@ module.exports.partners = [
     offerDescription: 'Cupom oficial do treinador Tiago Mecabô para desconto em roupas de treino de alta performance na Crown Training.',
     badgeHtml: 'Cupom verificado e ativo hoje na Crown Training',
     srText: 'Cupom de Desconto Crown Training - Roupas de treino de alta performance com desconto. Clique para ver o cupom.',
+    reveal: {
+      code: { x: 822, y: 416, w: 470, h: 106, bg: '#14110a', color: '#f5c85c', radius: 14 },
+      button: { x: 820, y: 606, w: 474, h: 88, bg: '#f5c85c', color: '#14110a', radius: 16 },
+    },
     image: {
       src: 'assets/img/crown-cupom.webp',
       og: 'assets/img/crown-cupom.png',
@@ -115,6 +128,10 @@ module.exports.partners = [
     offerDescription: 'Cupom oficial do treinador Tiago Mecabô para 10% de desconto em moda masculina e feminina na Acostamento.',
     badgeHtml: 'Cupom ativo hoje: 10% OFF na Acostamento',
     srText: 'Cupom de Desconto Acostamento - 10% OFF em moda masculina e feminina. Clique para ver o cupom.',
+    reveal: {
+      code: { x: 822, y: 398, w: 480, h: 86, bg: '#0b0b0b', color: '#f5f2ea', radius: 14 },
+      button: { x: 818, y: 618, w: 492, h: 72, bg: '#f5f2ea', color: '#0b0b0b', radius: 36 },
+    },
     image: {
       src: 'assets/img/acostamento-cupom.webp',
       og: 'assets/img/acostamento-cupom.png',

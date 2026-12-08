@@ -10,10 +10,34 @@ function fileNameFor(partner) {
   return (partner.slug || 'index') + '.html';
 }
 
+// Converte uma caixa em pixels da arte para posição em % (acompanha o tamanho da imagem na tela)
+function revealStyle(box, img) {
+  const pct = (v, total) => ((v / total) * 100).toFixed(3) + '%';
+  return [
+    `left:${pct(box.x, img.width)}`,
+    `top:${pct(box.y, img.height)}`,
+    `width:${pct(box.w, img.width)}`,
+    `height:${pct(box.h, img.height)}`,
+    `background:${box.bg}`,
+    `color:${box.color}`,
+    `border-radius:${((box.radius / img.width) * 100).toFixed(3)}cqw`,
+  ].join(';');
+}
+
 function heroImage(p) {
   const img = p.image;
-  return `          <img fetchpriority="high" decoding="async" width="${img.width}" height="${img.height}" src="${img.src}"
-            alt="${img.alt}">`;
+  const tag = `<img fetchpriority="high" decoding="async" width="${img.width}" height="${img.height}" src="${img.src}"
+              alt="${img.alt}">`;
+  if (!p.reveal) {
+    return `          <span class="hero-art">\n            ${tag}\n          </span>`;
+  }
+  // Camadas por cima da arte: o código aparece no lugar dos asteriscos e o botão da arte vira
+  // "CUPOM COPIADO!". O texto do código só é colocado pelo JavaScript no clique.
+  return `          <span class="hero-art has-reveal">
+            ${tag}
+            <span class="reveal-code" id="reveal-code" style="${revealStyle(p.reveal.code, img)}" aria-hidden="true"></span>
+            <span class="reveal-button" style="${revealStyle(p.reveal.button, img)}" aria-hidden="true">✓ CUPOM COPIADO!</span>
+          </span>`;
 }
 
 function heroCard(p) {

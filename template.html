@@ -244,6 +244,14 @@
 
         var copyBtn = document.getElementById("btn-copy-coupon");
         var copyBtnText = document.getElementById("btn-copy-text");
+        // Revela o código dentro da própria arte (no lugar dos asteriscos)
+        var revealCode = document.getElementById("reveal-code");
+        var heroArt = document.querySelector(".hero-art.has-reveal");
+        if (revealCode && heroArt) {
+          revealCode.textContent = coupon;
+          heroArt.classList.add("revealed");
+        }
+
         if (copyBtn && copyBtnText) {
           copyBtn.classList.add("copied");
           copyBtnText.innerHTML = "✅ CUPOM <span class='coupon-code-pill'>{{coupon}}</span> {{copiedLabel}}";

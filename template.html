@@ -105,7 +105,7 @@
         <p>TREINADOR DE <span class="instabio-subtitle-highlight">CORRIDA</span></p>
       </div>
 
-      <!-- 1. Quadro do Topo: Cupom do parceiro ({{brandName}} - {{coupon}}) -->
+      <!-- 1. Quadro do Topo: Cupom do parceiro ({{brandName}}). O código só aparece após o clique em "Ver cupom". -->
       <div class="instabio-card growth-card-wrapper">
         <div class="coupon-verified-badge">
           <span class="pulse-dot"></span>
@@ -119,7 +119,7 @@
         </a>
 
         <button type="button" id="btn-copy-coupon" class="coupon-copy-bar{{themeClass}}" data-coupon="{{coupon}}">
-          <span id="btn-copy-text">📋 COPIAR CUPOM <span class="coupon-code-pill">{{coupon}}</span> {{copyLabel}}</span>
+          <span id="btn-copy-text">🎟️ VER CUPOM <span class="coupon-code-pill coupon-code-masked" aria-hidden="true">••••••</span> {{copyLabel}}</span>
         </button>
       </div>
 
@@ -192,9 +192,8 @@
   </div>
 
   <!-- Toast de confirmação de cópia automática do cupom -->
-  <div id="coupon-toast" class="coupon-toast" role="status" aria-live="polite">
-    ✅ Cupom <strong>{{coupon}}</strong> copiado! Cole no carrinho da {{toastStore}}.
-  </div>
+  <!-- O texto é preenchido só no clique, para o código não ficar na página antes disso -->
+  <div id="coupon-toast" class="coupon-toast" role="status" aria-live="polite"></div>
 
   <!-- Script de Rastreamento de Conversões (GTM / Google Ads) + Auto-Copy Cupom + Repasse de UTMs/GCLID -->
   <script>
@@ -225,9 +224,10 @@
         } catch (e) { }
       }
 
-      function showCouponToast() {
+      function showCouponToast(coupon) {
         var toast = document.getElementById("coupon-toast");
         if (!toast) return;
+        toast.innerHTML = "✅ Cupom <strong>" + coupon + "</strong> copiado! Cole no carrinho da {{toastStore}}.";
         toast.classList.add("show");
         setTimeout(function () {
           toast.classList.remove("show");
@@ -240,7 +240,7 @@
         var destUrl = (partnerCard && partnerCard.href) || "{{destUrl}}";
 
         copyCouponToClipboard(coupon);
-        showCouponToast();
+        showCouponToast(coupon);
 
         var copyBtn = document.getElementById("btn-copy-coupon");
         var copyBtnText = document.getElementById("btn-copy-text");
@@ -406,7 +406,7 @@
         },
         terms: {
           title: "Termos de Uso",
-          body: "<p>Esta página reúne links oficiais de programas de treinamento de corrida do treinador Tiago Mecabô e o cupom de desconto parceiro {{coupon}} para compras no site oficial da {{legalStore}}.</p><p>As condições comerciais, preços, prazos de entrega e aplicação de descontos{{legalProducts}} são de responsabilidade exclusiva da loja oficial de destino.</p>"
+          body: "<p>Esta página reúne links oficiais de programas de treinamento de corrida do treinador Tiago Mecabô e o cupom de desconto parceiro para compras no site oficial da {{legalStore}}.</p><p>As condições comerciais, preços, prazos de entrega e aplicação de descontos{{legalProducts}} são de responsabilidade exclusiva da loja oficial de destino.</p>"
         }
       };
 

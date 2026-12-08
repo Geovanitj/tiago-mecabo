@@ -337,6 +337,13 @@ html, body {
   font-weight: 900;
 }
 
+/* Código escondido até o clique em "Ver cupom" */
+.coupon-code-pill.coupon-code-masked {
+  letter-spacing: 2px;
+  min-width: 4.5em;
+  display: inline-block;
+}
+
 .coupon-copy-bar.neres-theme {
   background: linear-gradient(90deg, #0b3d28 0%, #146342 50%, #0b3d28 100%);
   border: 1px solid rgba(212, 184, 114, 0.55);

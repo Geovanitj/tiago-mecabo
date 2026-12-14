@@ -372,10 +372,8 @@ html, body {
   font-weight: 900;
   line-height: 1;
   white-space: nowrap;
-  opacity: 0;
-  transform: scale(0.92);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
 .reveal-code {
@@ -389,10 +387,16 @@ html, body {
   box-shadow: 0 0 2cqw rgba(127, 216, 164, 0.35);
 }
 
-.hero-art.revealed .reveal-code,
-.hero-art.revealed .reveal-button {
-  opacity: 1;
-  transform: scale(1);
+/* Depois do clique, o botão da arte fica verde com "CUPOM COPIADO!" */
+.hero-art.copied .reveal-button {
+  background: #1f7a4c !important;
+  color: #ffffff !important;
+  animation: revealPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes revealPop {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1); }
 }
 
 @media (max-width: 767px) {
@@ -400,13 +404,6 @@ html, body {
     width: 100%;
     border-radius: 9px;
   }
-}
-
-/* Código escondido até o clique em "Ver cupom" */
-.coupon-code-pill.coupon-code-masked {
-  letter-spacing: 2px;
-  min-width: 4.5em;
-  display: inline-block;
 }
 
 .coupon-copy-bar.neres-theme {

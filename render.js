@@ -31,12 +31,12 @@ function heroImage(p) {
   if (!p.reveal) {
     return `          <span class="hero-art">\n            ${tag}\n          </span>`;
   }
-  // Camadas por cima da arte: o código aparece no lugar dos asteriscos e o botão da arte vira
-  // "CUPOM COPIADO!". O texto do código só é colocado pelo JavaScript no clique.
+  // Camadas por cima da arte: o código fica à mostra no lugar dos asteriscos, e o botão da arte
+  // vira "COPIAR CUPOM" (e "CUPOM COPIADO!" depois do clique).
   return `          <span class="hero-art has-reveal">
             ${tag}
-            <span class="reveal-code" id="reveal-code" style="${revealStyle(p.reveal.code, img)}" aria-hidden="true"></span>
-            <span class="reveal-button" style="${revealStyle(p.reveal.button, img)}" aria-hidden="true">✓ CUPOM COPIADO!</span>
+            <span class="reveal-code" style="${revealStyle(p.reveal.code, img)}" aria-hidden="true">${p.coupon}</span>
+            <span class="reveal-button" id="reveal-button" style="${revealStyle(p.reveal.button, img)}" aria-hidden="true">📋 COPIAR CUPOM</span>
           </span>`;
 }
 

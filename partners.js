@@ -7,9 +7,7 @@
 //   - um card feito em código (campo "card"), sem precisar de arte, como a Acostamento.
 //     Cores do card: crie um tema ".theme-<slug>" no style.css (opcional).
 // O código do cupom fica à mostra na arte (camada "reveal.code") e no botão "Copiar cupom".
-// Abrir a loja ou só copiar: é automático. Se o "destUrl" tem o cupom no link
-// (ex.: ?cupom=MECABO), o clique copia e abre a loja. Se é só o endereço da loja,
-// o clique apenas copia o cupom. Ajuste copyLabel/copiedLabel de acordo.
+// O clique só copia o cupom e a pessoa permanece na página (nenhum parceiro abre a loja).
 
 const SITE_URL = 'https://tiago-mecabo.vercel.app';
 
@@ -43,8 +41,8 @@ module.exports.partners = [
       alt: 'Growth Supplements - Cupom de Desconto TIAGOMECABO - Whey Protein e Suplementos',
     },
     theme: '',
-    copyLabel: 'E IR PARA A GROWTH',
-    copiedLabel: 'COPIADO! ABRINDO A GROWTH...',
+    copyLabel: 'DA GROWTH',
+    copiedLabel: 'COPIADO! COLE NO CARRINHO DA GROWTH',
     toastStore: 'Growth',
     legalStore: 'Growth Supplements (gsuplementos.com.br)',
     legalProducts: ' dos suplementos',
@@ -107,8 +105,8 @@ module.exports.partners = [
       alt: 'Crown Training - Cupom de Desconto MECABO - Roupas de Treino de Alta Performance',
     },
     theme: 'crown-theme',
-    copyLabel: 'E IR PARA A CROWN TRAINING',
-    copiedLabel: 'COPIADO! ABRINDO CROWN TRAINING...',
+    copyLabel: 'DA CROWN TRAINING',
+    copiedLabel: 'COPIADO! COLE NO CARRINHO DA CROWN TRAINING',
     toastStore: 'Crown Training',
     legalStore: 'Crown Training (crowntraining.com.br)',
     legalProducts: '',

@@ -61,8 +61,10 @@ function heroCard(p) {
 
 // Só abre a loja quando o link já leva o cupom (ex.: ?cupom=MECABO).
 // Se o link é só o endereço da loja, o clique apenas copia o cupom.
+// Nenhuma página abre a loja: o clique só copia o cupom e a pessoa fica na página
+// (decidido em 2026-12-14).
 function opensStore(p) {
-  return p.destUrl.toLowerCase().includes(p.coupon.toLowerCase());
+  return false;
 }
 
 function render(partner, gtmId) {

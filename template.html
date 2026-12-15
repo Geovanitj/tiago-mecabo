@@ -24,6 +24,7 @@
   <!--
     ATENÇÃO: este é o MODELO de todas as páginas de cupom.
     Os dados de cada parceiro (textos, cupom, link, imagem) ficam em partners.js.
+    O que está entre [[cupom]] e [[/cupom]] só entra nas páginas com cupom (a home não tem).
     Para criar uma página nova, adicione um parceiro em partners.js — não copie este arquivo.
   -->
 
@@ -63,13 +64,13 @@
       "sameAs": [
         "https://www.youtube.com/c/IsraelTiagoMecabo"
       ]
-    },
+    }[[cupom]],
     "offers": {
       "@type": "Offer",
       "name": "{{offerName}}",
       "description": "{{offerDescription}}",
       "url": "{{destUrl}}"
-    }
+    }[[/cupom]]
   }
   </script>
 {{preload}}
@@ -105,7 +106,8 @@
         <p>TREINADOR DE <span class="instabio-subtitle-highlight">CORRIDA</span></p>
       </div>
 
-      <!-- 1. Quadro do Topo: Cupom do parceiro ({{brandName}} - {{coupon}}) -->
+[[cupom]]
+      <!-- 1. Quadro do Topo: Cupom do parceiro ({{brandName}}) -->
       <div class="instabio-card growth-card-wrapper">
         <div class="coupon-verified-badge">
           <span class="pulse-dot"></span>
@@ -119,9 +121,10 @@
         </a>
 
         <button type="button" id="btn-copy-coupon" class="coupon-copy-bar{{themeClass}}" data-coupon="{{coupon}}">
-          <span id="btn-copy-text">📋 COPIAR CUPOM <span class="coupon-code-pill">{{coupon}}</span> {{copyLabel}}</span>
+          <span id="btn-copy-text">{{buttonLabel}}</span>
         </button>
       </div>
+[[/cupom]]
 
       <!-- 2. Acompanhamento Premium - Planilha de Corrida Personalizada -->
       <div class="instabio-card">
@@ -191,15 +194,18 @@
     </div>
   </div>
 
+[[cupom]]
   <!-- Toast de confirmação de cópia automática do cupom -->
   <!-- O texto é preenchido só no clique, para o código não ficar na página antes disso -->
   <div id="coupon-toast" class="coupon-toast" role="status" aria-live="polite"></div>
+[[/cupom]]
 
   <!-- Script de Rastreamento de Conversões (GTM / Google Ads) + Auto-Copy Cupom + Repasse de UTMs/GCLID -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       window.dataLayer = window.dataLayer || [];
 
+[[cupom]]
       function copyCouponToClipboard(code) {
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(code).catch(function () {
@@ -244,7 +250,9 @@
 
         var copyBtn = document.getElementById("btn-copy-coupon");
         var copyBtnText = document.getElementById("btn-copy-text");
-        // Botão da arte: "COPIAR CUPOM" vira "CUPOM COPIADO!"
+        // Arte: mostra o código (se estava escondido) e o botão vira "CUPOM COPIADO!"
+        var revealCode = document.getElementById("reveal-code");
+        if (revealCode) revealCode.textContent = coupon;
         var revealButton = document.getElementById("reveal-button");
         var heroArt = document.querySelector(".hero-art.has-reveal");
         if (revealButton && heroArt) {
@@ -313,6 +321,7 @@
         });
       }
 
+[[/cupom]]
       document.querySelectorAll(".instabio-card a[data-card]").forEach(function (link) {
         link.addEventListener("click", function () {
           var cardName = link.getAttribute("data-card");
@@ -414,7 +423,7 @@
         },
         terms: {
           title: "Termos de Uso",
-          body: "<p>Esta página reúne links oficiais de programas de treinamento de corrida do treinador Tiago Mecabô e o cupom de desconto parceiro {{coupon}} para compras no site oficial da {{legalStore}}.</p><p>As condições comerciais, preços, prazos de entrega e aplicação de descontos{{legalProducts}} são de responsabilidade exclusiva da loja oficial de destino.</p>"
+          body: "<p>Esta página reúne links oficiais de programas de treinamento de corrida do treinador Tiago Mecabô[[cupom]] e o cupom de desconto parceiro{{legalCoupon}} para compras no site oficial da {{legalStore}}[[/cupom]].</p><p>As condições comerciais, preços, prazos de entrega e aplicação de descontos{{legalProducts}} são de responsabilidade exclusiva da loja oficial de destino.</p>"
         }
       };
 

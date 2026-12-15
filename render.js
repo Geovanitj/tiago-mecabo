@@ -33,9 +33,11 @@ function heroImage(p) {
   }
   // Camadas por cima da arte: o código fica à mostra no lugar dos asteriscos, e o botão da arte
   // vira "COPIAR CUPOM" (e "CUPOM COPIADO!" depois do clique).
-  return `          <span class="hero-art has-reveal">
+  // Com hideCode, as camadas começam invisíveis e sem o código: a arte mostra os asteriscos e
+  // o botão "VER CUPOM", e o JavaScript preenche o código só no clique.
+  return `          <span class="hero-art has-reveal${p.hideCode ? ' code-hidden' : ''}">
             ${tag}
-            <span class="reveal-code" style="${revealStyle(p.reveal.code, img)}" aria-hidden="true">${p.coupon}</span>
+            <span class="reveal-code" id="reveal-code" style="${revealStyle(p.reveal.code, img)}" aria-hidden="true">${p.hideCode ? '' : p.coupon}</span>
             <span class="reveal-button" id="reveal-button" style="${revealStyle(p.reveal.button, img)}" aria-hidden="true">📋 COPIAR CUPOM</span>
           </span>`;
 }
@@ -59,8 +61,6 @@ function heroCard(p) {
           </span>`;
 }
 
-// Só abre a loja quando o link já leva o cupom (ex.: ?cupom=MECABO).
-// Se o link é só o endereço da loja, o clique apenas copia o cupom.
 // Nenhuma página abre a loja: o clique só copia o cupom e a pessoa fica na página
 // (decidido em 2026-12-14).
 function opensStore(p) {
@@ -80,14 +80,21 @@ function render(partner, gtmId) {
     pageUrl,
     ogImage,
     preload,
-    heroCard: p.image ? heroImage(p) : heroCard(p),
+    heroCard: p.noCoupon ? '' : p.image ? heroImage(p) : heroCard(p),
     themeClass: p.theme ? ' ' + p.theme : '',
     openStore: String(opensStore(p)),
+    buttonLabel: p.hideCode
+      ? `🎟️ VER CUPOM <span class="coupon-code-pill coupon-code-masked" aria-hidden="true">••••••</span> ${p.copyLabel}`
+      : `📋 COPIAR CUPOM <span class="coupon-code-pill">${p.coupon}</span> ${p.copyLabel}`,
+    legalCoupon: p.hideCode ? '' : ' ' + p.coupon,
   };
 
   let html = fs.readFileSync(TEMPLATE_PATH, 'utf-8');
   // Remove o aviso "ATENÇÃO: este é o MODELO..." da página publicada
   html = html.replace(/\n\s*<!--\s*ATENÇÃO:[\s\S]*?-->\n/, '\n');
+  // Partes do cupom: saem da página sem cupom (noCoupon: a home, só com os cards de corrida)
+  if (p.noCoupon) html = html.replace(/\[\[cupom\]\][\s\S]*?\[\[\/cupom\]\]\n?/g, (b) => (b.endsWith('\n') && !b.startsWith('[[cupom]]\n') ? '\n' : ''));
+  html = html.replace(/^\[\[\/?cupom\]\]\n/gm, '').replace(/\[\[\/?cupom\]\]/g, '');
   html = html.replace(/\{\{(\w+)\}\}/g, (match, key) => {
     if (values[key] === undefined) {
       throw new Error(`partners.js: campo "${key}" faltando no parceiro "${p.slug || 'index'}"`);
